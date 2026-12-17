@@ -104,7 +104,7 @@ input{background:#fffdf6;border:1.5px solid #c9ab7f;border-radius:11px;box-shado
 .wi{background:linear-gradient(#e9d1a2,#f7e5c4);border:1px solid #dabd88;border-radius:9px;box-shadow:inset 0 1px 3px #8e6d4430}
 .wi.got{background:linear-gradient(#d0e7ad,#a9ca7c);border-color:#86b05f}
 .wi svg{filter:drop-shadow(0 2px 1px #72552b36)}
-.serve{background:linear-gradient(#ffe1a0,#da9940);border:1px solid #ffefc9;color:#573817;text-shadow:0 1px 0 #fff1bd;box-shadow:0 3px 0 #a56a2b;animation:none;font-weight:900}
+.serve{top:45px;height:30px;background:linear-gradient(#ffe1a0,#da9940);border:1px solid #ffefc9;color:#573817;text-shadow:0 1px 0 #fff1bd;box-shadow:0 3px 0 #a56a2b;animation:none;font-weight:900}
 .side{width:58px}.side button{background:linear-gradient(#e9b46b,#bc793c);border:1.5px solid #ffe3a2;box-shadow:0 3px 0 #80522d,0 5px 9px #0003;border-radius:14px;min-height:95px;margin:10px 0 0}
 .side span{color:#fff5da;text-shadow:0 1px 2px #75421f;font-size:11px;font-weight:900;bottom:4px}
 #mid{padding:3px 6px 5px}
@@ -144,7 +144,7 @@ input{background:#fffdf6;border:1.5px solid #c9ab7f;border-radius:11px;box-shado
 .reward-display>div{display:grid;place-items:center;gap:3px;padding:10px;border:1px solid #d4ac6b;border-radius:16px;background:linear-gradient(#fff5d5,#e7cd99);box-shadow:0 3px 0 #bc975c}
 .reward-display svg{width:65px;height:65px}.reward-display strong{font-size:17px}
 @media(min-width:700px){#title .in0{max-width:935px;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto auto 1fr auto;align-content:center;min-height:0;position:relative;top:50%;transform:translateY(-50%);gap:14px 26px;padding:24px}.scene{grid-row:1/5;grid-column:1;height:100%;min-height:430px;max-height:640px;background-position:49% 50%}#title h1{grid-column:2;font-size:clamp(40px,5vw,65px);margin-top:5px}#title .pan{grid-column:2}#title .studio{grid-column:2}.pan{padding:16px}.studio{margin-top:0}#title #tp,#title #inst{grid-column:2}.ord{min-width:128px}}
-@media(max-height:660px) and (max-width:699px){#title .in0{padding:12px 14px;gap:10px}.scene{height:clamp(133px,28vh,200px)}#title h1{font-size:36px}.avs{gap:5px;margin:6px 0}.pan{padding:9px 12px}.studio{margin:0}#top{padding:5px 8px 2px}#bar{padding:3px 10px 2px}.who{height:40px;width:47px}.card{height:61px}.wi{width:35px;height:35px}.side button{min-height:78px;margin:4px 0 0}#bot{padding:7px 8px}.sq{width:48px;height:48px}#info{padding:4px 7px;font-size:11.5px}}
+@media(max-height:660px) and (max-width:699px){#title .in0{padding:12px 14px;gap:10px}.scene{height:clamp(133px,28vh,200px)}#title h1{font-size:36px}.avs{gap:5px;margin:6px 0}.pan{padding:9px 12px}.studio{margin:0}#top{padding:5px 8px 2px}#bar{padding:3px 10px 2px}.who{height:40px;width:47px}.serve{top:34px;height:28px}.alb span{font-size:12px}.card{height:61px}.wi{width:35px;height:35px}.side button{min-height:78px;margin:4px 0 0}#bot{padding:7px 8px}.sq{width:48px;height:48px}#info{padding:4px 7px;font-size:11.5px}}
 @media(max-width:350px){.pill{font-size:13px;gap:1px;padding-right:3px}.pill i{width:20px;height:20px}#top{gap:4px}.sq{width:46px}.btn.sm{padding:5px 7px}.side{width:50px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -276,20 +276,10 @@ genArt:SH(44)+P('M10 36H90V88H10Z','b')+P('M6 38L50 12L94 38Z','y')+P('M22 88V48
 function CHfan(){return P('M50 86L6 46Q18 14 50 12T94 46Z','y')+L('M50 86L28 22M50 86L50 14M50 86L72 22','#7d0d22',3)}
 // illustrations du pack
 const I=(n,x=0,y=0,w=100)=>`<image href="img/${n}.webp" x="${x}" y="${y}" width="${w}" height="${w}"/>`,HALO=C(50,52,46,'#fff1a6','stroke="none" opacity=".6"');
-for(const[c,l,n]of[[0,3,'tambourin'],[0,6,'guitare-flamenca'],[1,0,'poivron'],[2,1,'pomme'],[2,2,'champignon'],[2,4,'niglo'],[2,6,'niglo-guitariste'],[3,3,'lanterne'],[3,6,'roulotte'],[4,5,'poulain'],[4,6,'cheval-camarguais'],[7,5,'fourgon'],[7,6,'caravane']])CH[c].items[l][1]=I(n);
+const PIX=[["mediator", "cordes-de-guitare", "castagnettes", "tambourin", "cajon", "ukulele", "guitare-flamenca", "guitare-de-legende"], ["poivron", "merguez", "saucisse-spirale", "brochette", "cotelette", "poulet-roti", "plateau-du-camp", "grande-grillade"], ["petite-feuille", "pomme", "champignon", "bebe-niglo", "niglo", "niglo-gourmand", "niglo-guitariste", "roi-des-niglos"], ["clous", "planches", "roue-peinte", "lanterne", "fenetre-fleurie", "charrette", "roulotte", "roulotte-royale"], ["carotte", "fer-a-cheval", "botte-de-foin", "selle", "botte-de-gardian", "poulain", "cheval-camarguais", "cheval-de-fete"], ["bobine-de-fil", "rose-rouge", "eventail", "chale-a-franges", "chapeau-cordobes", "souliers-flamencos", "robe-flamenca", "robe-de-gala"], ["perle", "bague", "creoles", "bracelet", "collier-de-sequins", "medaillon", "couronne", "tresor-du-camp"], ["boulon", "pneu", "volant", "jerrican", "mobylette", "fourgon", "caravane", "grand-convoi"]],ATL=["etui-a-guitare", "barbecue", "buisson-du-niglo", "caisse-a-outils", "ecurie", "malle-de-la-danse", "coffret-a-bijoux", "garage"];I.c=[];
+CH.forEach((c,i)=>{c.genArt=I('a-'+ATL[i]);c.items.forEach((x,j)=>x[1]=(j==7?HALO:'')+I(PIX[i][j]))});
 CH[1].items[0][0]='Poivrons';CH[7].items[6][0]='Combi du voyage';
-CH[0].items[7][1]=HALO+I('guitare-de-legende')+star(16,26,9)+star(86,78,8);
-CH[2].items[3][1]=SH(24)+I('niglo',18,28,64);
-CH[2].items[5][1]=I('niglo',4,16,84)+I('pomme',4,0,42);
-CH[2].items[7][1]=HALO+I('niglo',8,18,80)+crown(58,20,.85)+star(12,24,8)+star(90,80,7);
-CH[3].items[7][1]=HALO+I('roulotte-royale');
-CH[4].items[7][1]=HALO+I('cheval-camarguais')+[[58,12,5,'r'],[52,20,5,'y'],[49,29,5,'k'],[47,38,5,'r'],[44,47,5,'y']].map(a=>flower(...a)).join('');
-CH[7].items[7][1]=HALO+I('caravane',-2,8,56)+I('fourgon',40,36,62)+L('M8 12Q50 34 94 12','#47200f',2)+[18,34,50,66,82].map((x,i)=>P(`M${x-5} ${16+[0,4,6,4,0][i]}h10l-5 10z`,'rygbk'[i])).join('');
-CH[0].genArt=SH(40)+G('translate(2 4)',P('M14 84C2 72 6 52 22 50C30 50 32 56 40 54L82 46Q92 46 92 57T84 72L44 78C36 80 34 92 24 90Z','n')+P('M18 79C11 70 14 58 23 57C30 57 33 63 41 61L82 53Q86 55 84 64L43 71C35 73 33 84 24 84Z','r'))+I('guitare-flamenca',12,-2,80);
-CH[2].genArt=SH(42)+P('M8 80C0 62 12 50 20 50C18 30 38 20 50 28C62 14 86 26 82 46C98 50 98 74 90 82Q50 96 8 80Z','g')+[[24,60,-30],[40,40,10],[62,36,30],[78,58,40]].map(([x,y,r])=>leaf(x,y,.28,r)).join('')+I('niglo',22,36,58)+flower(18,74,6,'k')+flower(82,44,6,'y');
-CH[4].genArt=SH(44)+P('M14 44H86V88H14Z','r')+P('M6 46L50 12L94 46L86 52L50 24L14 52Z','a')+P('M28 88V52H72V88Z','#47200f')+I('cheval-camarguais',27,44,46);
-CH[7].genArt=SH(44)+P('M10 36H90V88H10Z','b')+P('M6 38L50 12L94 38Z','y')+P('M18 88V46H82V88Z','n')+I('fourgon',22,38,56)+R(18,44,64,7,2,'s');
-for(const n of['tambourin','guitare-flamenca','guitare-de-legende','poivron','pomme','champignon','niglo','niglo-guitariste','lanterne','roulotte','roulotte-royale','poulain','cheval-camarguais','fourgon','caravane','feu-de-camp'])(I.c??=[]).push(Object.assign(new Image,{src:`img/${n}.webp`}));
+for(const n of[...PIX.flat(),...ATL.map(a=>'a-'+a)])I.c.push(Object.assign(new Image,{src:`img/${n}.webp`}));
 const COINS=[SH(22)+coin(50,50,28),SH(30)+coin(36,60,24)+coin(62,40,24),SH(36)+coin(28,62,20)+coin(70,62,20)+coin(50,38,22),SH(40)+P('M34 30Q50 38 66 30Q92 60 84 84Q50 96 16 84Q8 60 34 30Z','w')+P('M34 30L26 12Q38 18 50 12T74 12L66 30Q50 38 34 30Z','w')+LL('M33 31Q50 38 67 31','#d63548',5)+coin(50,64,17)];
 const CV=[15,40,110,300];
 // personnages
